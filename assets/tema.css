@@ -1,0 +1,77 @@
+/* Tema visual RaphaCode: vale para todas as páginas do site.
+   Cores, letras, fundo, moldura e placas ficam aqui; cada página cuida só do próprio layout. */
+@font-face{font-family:Almendra;src:url(fontes/almendra-bold.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0020-002F,U+003A-024F,U+2010-2026}
+@font-face{font-family:Almendra;src:url(fontes/almendra-bold-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap;unicode-range:U+0020-002F,U+003A-024F,U+2010-2026}
+/* números em serifa comum: o 1 da Almendra parece a letra I */
+@font-face{font-family:RCNumeros;src:url(fontes/numeros.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0030-0039}
+
+:root{
+  --bg:#100218; --card:#140724; --card2:#241038; --ink:#10041c;
+  --gold:#ffc832; --gold-hi:#ffe882; --gold-mid:#f7b216; --gold-lo:#b06406;
+  --green:#7ee28c; --blue:#82c4ff; --orange:#ffa854; --purple:#ce9cff;
+  --text:#f7eed4; --muted:#d9cbe6; --line:rgba(255,200,50,.32);
+  --titulo:Almendra,RCNumeros,Georgia,serif;
+  --corpo:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --contorno:0 0 3px var(--ink),0 2px 0 var(--ink),0 3px 8px rgba(16,4,28,.9);
+  --ouro:linear-gradient(180deg,var(--gold-hi) 12%,var(--gold-mid) 58%,#d98a10 96%);
+}
+body{font-family:var(--corpo);color:var(--text);background:var(--bg)}
+
+/* biblioteca em pixel art, sempre escura atrás do texto */
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(rgba(16,2,24,.62),rgba(16,2,24,.8)),
+    url(img/biblioteca.png) center top/cover no-repeat;
+  image-rendering:pixelated;
+}
+/* moldura dourada da página */
+body::before{
+  content:"";position:fixed;inset:6px;z-index:60;pointer-events:none;
+  border:2px solid var(--gold-mid);outline:1px solid rgba(255,200,50,.45);outline-offset:-7px;
+}
+@media(min-width:1300px){
+  body::before{inset:8px;border:72px solid transparent;border-image:url(img/moldura.png) 200 stretch;outline:none}
+}
+
+h1,h2,h3,.titulo{font-family:var(--titulo);font-weight:700;letter-spacing:0;text-shadow:var(--contorno)}
+.ouro,h1 em,h2 em{
+  font-style:italic;color:var(--gold);text-shadow:none;
+  background:var(--ouro);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em;margin:0 -.08em;
+  filter:drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 0 10px rgba(247,178,22,.35));
+}
+
+/* cartão com borda dupla; a cor vem de --c */
+.placa{
+  background:rgba(20,7,36,.93);border:2px solid var(--c,var(--gold));border-radius:14px;
+  outline:1px solid rgba(255,214,120,.24);outline-offset:-8px;
+}
+/* moldura ornamentada, para os blocos de destaque */
+.moldura{
+  background:rgba(20,7,36,.94);
+  border:36px solid transparent;border-image:url(img/moldura.png) 200/clamp(52px,6vw,72px) stretch;
+}
+/* etiqueta de pontas, como nas artes */
+.etiqueta{
+  display:inline-block;position:relative;isolation:isolate;font-family:var(--titulo);font-weight:700;line-height:1.25;
+  color:var(--text);padding:.42em 1.7em .48em;background:var(--ouro);
+  clip-path:polygon(0 50%,14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%);
+}
+.etiqueta::before{
+  content:"";position:absolute;inset:2px 3px;z-index:-1;background:#180826;
+  clip-path:polygon(0 50%,13px 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,13px 100%);
+}
+/* enfeite dourado embaixo dos títulos */
+.enfeite::after{
+  content:"";display:block;width:min(260px,70%);height:16px;margin:.45rem auto .9rem;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 16'%3E%3Cg fill='%23f7b216'%3E%3Cpath d='M0 7l104-1 12 0 14 8 14-8 12 0 104 1-104 2h-10l-16 7-16-7h-10z'/%3E%3Cpath d='M130 0l5 4-5 5-5-5z' fill='%23ffe882'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+.botao{
+  font-family:var(--titulo);font-weight:700;text-decoration:none;color:#241003;background:var(--ouro);
+  border:2px solid var(--gold-hi);border-radius:12px;outline:1px solid rgba(90,45,0,.5);outline-offset:-7px;
+  box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--gold-lo),0 10px 30px rgba(247,178,22,.28);
+}
+.botao:hover{filter:brightness(1.08)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.mago{image-rendering:pixelated;display:block;margin:0 auto}
